@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rigma | Automobile Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #202124;
+            --dark-light: #303238;
+            --ruby: #c2183a;
+            --ruby-light: #e63959;
+            --white: #ffffff;
+            --smoke: #f1f1f3;
+            --gray: #777980;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--smoke);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(120deg, #17181b, #34353b);
+            padding: 28px 8%;
+            border-bottom: 4px solid var(--ruby);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .header-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #e63959, #8f0928);
+            color: white;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 5px 18px rgba(194,24,58,0.35);
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            color: #b7b7bd;
+            font-size: 12px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .header-label {
+            color: white;
+            background: rgba(194,24,58,0.18);
+            border: 1px solid rgba(230,57,89,0.5);
+            padding: 11px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 1250px;
+            margin: 55px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 32px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .welcome h2 span {
+            color: var(--ruby);
+        }
+
+        .welcome p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        .section-line {
+            width: 65px;
+            height: 4px;
+            background: var(--ruby);
+            border-radius: 10px;
+            margin-top: 17px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(30,30,35,0.09);
+            border: 1px solid #e6e6e9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: linear-gradient(110deg, #25262b, #3b3c42);
+        }
+
+        th {
+            padding: 23px 22px;
+            color: white;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+            border-bottom: 3px solid var(--ruby);
+        }
+
+        td {
+            padding: 21px 22px;
+            font-size: 14px;
+            color: #55565d;
+            border-bottom: 1px solid #eeeeef;
+        }
+
+        tbody tr {
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f6f6f7;
+        }
+
+        tbody tr:hover {
+            background: #fff0f3;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .number {
+            color: var(--ruby);
+            font-weight: 700;
+        }
+
+        .name {
+            color: #26272c;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .price {
+            color: var(--ruby);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .description {
+            max-width: 350px;
+            line-height: 1.6;
+        }
+
+        .stock {
+            display: inline-block;
+            background: #e4f7eb;
+            color: #168044;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stock.low {
+            background: #fff0d9;
+            color: #a45b00;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 45px;
+            color: #888;
+        }
+
+        footer {
+            background: linear-gradient(120deg, #191a1e, #303137);
+            color: #bfc0c5;
+            padding: 28px 8%;
+            text-align: center;
+            border-top: 3px solid var(--ruby);
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 13px;
+            letter-spacing: 0.4px;
+        }
+
+        footer span {
+            color: #f04b69;
+            font-weight: 700;
+        }
+
+        .footer-subtitle {
+            color: #85868d;
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                padding: 22px 5%;
+            }
+
+            .logo h1 {
+                font-size: 17px;
+            }
+
+            .header-label {
+                display: none;
+            }
+
+            main {
+                width: 94%;
+                margin: 35px auto;
+            }
+
+            .welcome h2 {
+                font-size: 26px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 850px;
+            }
+
+            th, td {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+
+            <div class="logo">
+                <div class="logo-icon">R</div>
+
+                <div>
+                    <h1>RIGMA AUTOMOBILES</h1>
+                    <p>PREMIUM CAR MANAGEMENT</p>
+                </div>
+            </div>
+
+
+        </div>
+    </header>
+
+    <main>
+
+        <div class="welcome">
+            <h2>Automobile <span>Directory</span></h2>
+
+            <p>
+                A refined overview of all available automobiles, prices and inventory.
+            </p>
+
+            <div class="section-line"></div>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Automobile Name</th>
+                        <th>Price (USD)</th>
+                        <th>Description</th>
+                        <th>Inventory</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for automobile in automobiles %}
+
+                    <tr>
+                        <td class="number">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="name">
+                            {{ automobile.title }}
+                        </td>
+
+                        <td class="price">
+                            ${{ automobile.price }}
+                        </td>
+
+                        <td class="description">
+                            {{ automobile.description }}
+                        </td>
+
+                        <td>
+                            {% if automobile.inventory > 3 %}
+                                <span class="stock">
+                                    {{ automobile.inventory }} Available
+                                </span>
+                            {% else %}
+                                <span class="stock low">
+                                    {{ automobile.inventory }} Left
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No automobiles found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>
+            &copy; 2026 <span>Rigma Automobiles</span>.
+            All Rights Reserved.
+        </p>
+
+        <div class="footer-subtitle">
+            Designed for Excellence & Professional Automobile Management
+        </div>
+
+    </footer>
+
+</body>
+</html>

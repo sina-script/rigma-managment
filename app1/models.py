@@ -8,5 +8,11 @@ class Customer(models.Model):
     age=models.IntegerField(validators=[MinValueValidator(5),MaxValueValidator(120)])
     phone=models.CharField(max_length=11)
 
-    def __str__(self):
-        return f"{self.firstname} {self.lastname}"
+
+class Product(models.Model):
+    title=models.CharField(max_length=100,blank=False)
+    description=models.TextField(max_length=200)
+    price=models.PositiveIntegerField(blank=False)
+    inventory=models.PositiveIntegerField(blank=False)
+    
+
